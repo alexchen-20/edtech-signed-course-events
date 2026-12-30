@@ -1,0 +1,19 @@
+# edtech-signed-course-events
+
+> A single-binary Go service for signed course events, learner deadlines, and queued educator reports.
+
+## What this repository proves
+
+User outcome: A compact Go service that verifies platform events and keeps slow course reporting off the webhook request path.
+Use case: signed edtech events
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: go
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.queue.consume`
+
+Infrai capabilities used: account.webhooks.register, account.webhooks.deliveries, queue.create, queue.publish, queue.consume, queue.ack
+Runnable entry points: `main.go`
+Verification sources: `main_test.go`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
